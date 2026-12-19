@@ -164,6 +164,9 @@ pre{overflow-x:auto;background:#0f2224;padding:16px;border-radius:12px;font-size
 .s.on,.s.p{clip-path:var(--c1)}
 .s.p{transition:none}
 .s:not(.on){pointer-events:none}
+.s{visibility:hidden}
+.s.on,.s.prev{visibility:visible}
+.s:not(.on):not(.prev),.s:not(.on):not(.prev) *{animation-play-state:paused!important}
 .s.end{overflow-y:auto;place-items:start center;padding-top:max(88px,12vh)}
 .s.dk .in{text-shadow:0 2px 16px rgba(0,0,0,.7)}
 .in{position:relative;z-index:3;width:min(100%,580px)}
@@ -950,8 +953,9 @@ function close(){musicStop();story.classList.remove('open');document.body.style.
 function go(i,x,y){
   if(i<0||i>=S.length)return;
   if(i>0)$('#hint').style.display='none';
-  const els=box.children,back=i<cur;
-  [...els].forEach((el,j)=>{el.classList.remove('on');if(j<i)el.classList.add('p');else el.classList.remove('p')});
+  const els=box.children,back=i<cur,old=cur;
+  [...els].forEach((el,j)=>{el.classList.remove('on','prev');if(j<i)el.classList.add('p');else el.classList.remove('p')});
+  if(old>=0&&old!==i&&els[old])els[old].classList.add('prev');
   const el=els[i];
   el.style.setProperty('--x',(x??(back?20:80))+'%');el.style.setProperty('--y',(y??50)+'%');
   void el.offsetWidth;el.classList.add('on');
